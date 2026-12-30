@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Ikon sekolah sementara, bukan lencana rasmi">
+<defs><linearGradient id="g" x1="0" x2="1" y2="1"><stop stop-color="#4c2d83"/><stop offset="1" stop-color="#a159ac"/></linearGradient></defs>
+<rect width="120" height="120" rx="22" fill="url(#g)"/>
+<path d="M14 44 60 20l46 24-46 24z" fill="#ffd678"/><path d="M28 58h64v36H28z" fill="#fff" opacity=".95"/><path d="M43 58v36M60 58v36M77 58v36" stroke="#563481" stroke-width="5"/><path d="M19 97h82" stroke="#ffd678" stroke-width="6" stroke-linecap="round"/>
+<text x="60" y="111" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#fff">SMK SUNDAR</text></svg>

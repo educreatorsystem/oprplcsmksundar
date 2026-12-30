@@ -158,12 +158,12 @@
         .report-teacher-list li{margin-left:4px;overflow-wrap:anywhere;break-inside:avoid}
         #pv_teachers_section h4{break-after:avoid}
 
-        /* Header utama berasaskan imej Sistem OPR PLC */
+        /* Header baharu: foto sekolah sebenar, komposisi cover pada desktop dan nisbah penuh pada telefon. */
         .site-hero{position:relative;background:#32135f;color:#fff;box-shadow:0 18px 50px rgba(48,16,91,.22);isolation:isolate}
-        .hero-art{position:relative;width:100%;aspect-ratio:2048/682;min-height:330px;max-height:520px;overflow:hidden;background:linear-gradient(135deg,#32135f,#7b3fc7)}
-        .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-        .hero-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,8,61,.54) 0%,rgba(38,9,77,.08) 36%,rgba(32,8,68,.05) 58%,rgba(24,6,52,.68) 100%);pointer-events:none}
-        .hero-brand-card{position:absolute;top:clamp(14px,2vw,28px);left:clamp(14px,3vw,48px);display:flex;align-items:center;gap:14px;width:min(690px,58vw);padding:12px 16px;border:1px solid rgba(255,255,255,.25);border-radius:20px;background:linear-gradient(115deg,rgba(34,8,73,.82),rgba(78,30,128,.58));box-shadow:0 14px 36px rgba(20,4,45,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+        .hero-art{position:relative;width:100%;height:clamp(370px,36vw,550px);min-height:370px;max-height:550px;overflow:hidden;background:#33214f}
+        .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 69%;display:block}
+        .hero-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,14,45,.46) 0%,rgba(22,14,45,.11) 44%,transparent 75%),linear-gradient(180deg,rgba(29,10,45,.18) 0%,transparent 40%,rgba(20,12,38,.75) 100%);pointer-events:none}
+        .hero-brand-card{position:absolute;top:clamp(14px,2vw,28px);left:clamp(14px,3vw,48px);display:flex;align-items:center;gap:14px;width:min(690px,58vw);padding:12px 16px;border:1px solid rgba(255,255,255,.25);border-radius:20px;background:linear-gradient(115deg,rgba(29,18,55,.84),rgba(73,39,91,.60));box-shadow:0 14px 36px rgba(20,4,45,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
         .hero-logo-wrap{width:clamp(56px,5vw,78px);height:clamp(56px,5vw,78px);flex:0 0 auto;border-radius:14px;padding:5px;background:#fff;box-shadow:0 8px 24px rgba(19,4,43,.28);display:grid;place-items:center}
         .hero-logo-wrap img{width:100%;height:100%;object-fit:contain;border-radius:0}
         .hero-school-copy{min-width:0}
@@ -202,8 +202,8 @@
         }
         @media(max-width:768px){
             .site-hero{background:linear-gradient(180deg,#371365 0%,#4f1f83 72%,#301052 100%)}
-            .hero-art{display:flex;flex-direction:column;aspect-ratio:auto;min-height:0;max-height:none;overflow:visible;background:transparent}
-            .hero-image{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:2048/682;object-fit:contain;background:#32135f}
+            .hero-art{display:flex;flex-direction:column;aspect-ratio:auto;height:auto;min-height:0;max-height:none;overflow:visible;background:transparent}
+            .hero-image{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1232/1004;object-fit:cover;object-position:center;background:#32135f}
             .hero-vignette{display:none}
             .hero-brand-card{position:relative;top:auto;left:auto;width:auto;margin:-1px 12px 0;padding:13px;border-radius:0 0 18px 18px;background:linear-gradient(135deg,rgba(69,24,113,.98),rgba(88,35,139,.98));box-shadow:none;border-color:rgba(255,255,255,.17)}
             .hero-logo-wrap{width:58px;height:58px}
@@ -243,12 +243,12 @@
     <!-- Header Utama Sistem -->
     <header class="site-hero no-print" aria-label="Header Sistem OPR PLC">
         <div class="hero-art">
-            <img class="hero-image" src="assets/header-opr-plc.png" alt="Sistem OPR PLC — Professional Learning Community">
+            <img class="hero-image" src="assets/header-sekolah.webp" alt="Pemandangan sekolah dengan patung helang di halaman berlatar langit senja">
             <div class="hero-vignette" aria-hidden="true"></div>
 
             <div class="hero-brand-card">
                 <div class="hero-logo-wrap">
-                    <img src="assets/logo-sekolah.png" alt="Logo Sekolah Menengah Kebangsaan Sundar">
+                    <img src="assets/logo-sekolah.png" onerror="this.onerror=null;this.src='assets/logo-placeholder.svg'" alt="Logo Sekolah Menengah Kebangsaan Sundar">
                 </div>
                 <div class="hero-school-copy">
                     <div class="hero-eyebrow-row">
@@ -480,50 +480,74 @@
                                 <label class="text-sm font-bold text-slate-800">9. Mata Pelajaran</label>
                                 <span class="text-[11px] text-slate-500 font-medium">(Pilih 1 - max 3)</span>
                             </div>
-                            <div class="grid grid-cols-2 gap-2 text-xs">
-                                <label class="flex items-center space-x-2 p-1.5 hover:bg-white rounded cursor-pointer">
-                                    <input type="checkbox" name="matapelajaran" value="Bahasa Melayu (BM)" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs max-h-72 overflow-y-auto pr-1" aria-label="Senarai Mata Pelajaran">
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Bahasa Melayu (BM)" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
                                     <span>Bahasa Melayu (BM)</span>
                                 </label>
-                                <label class="flex items-center space-x-2 p-1.5 hover:bg-white rounded cursor-pointer">
-                                    <input type="checkbox" name="matapelajaran" value="Bahasa Inggeris (BI)" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600">
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Bahasa Inggeris (BI)" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
                                     <span>Bahasa Inggeris (BI)</span>
                                 </label>
-                                <label class="flex items-center space-x-2 p-1.5 hover:bg-white rounded cursor-pointer">
-                                    <input type="checkbox" name="matapelajaran" value="Matematik" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600">
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Matematik" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
                                     <span>Matematik</span>
                                 </label>
-                                <label class="flex items-center space-x-2 p-1.5 hover:bg-white rounded cursor-pointer">
-                                    <input type="checkbox" name="matapelajaran" value="Sains" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600">
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Sains" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
                                     <span>Sains</span>
                                 </label>
-                                <label class="flex items-center space-x-2 p-1.5 hover:bg-white rounded cursor-pointer">
-                                    <input type="checkbox" name="matapelajaran" value="Pendidikan Islam" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600">
-                                    <span>Pendidikan Islam</span>
-                                </label>
-                                <label class="flex items-center space-x-2 p-1.5 hover:bg-white rounded cursor-pointer">
-                                    <input type="checkbox" name="matapelajaran" value="Bahasa Arab" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600">
-                                    <span>Bahasa Arab</span>
-                                </label>
-                                <label class="flex items-center space-x-2 p-1.5 hover:bg-white rounded cursor-pointer">
-                                    <input type="checkbox" name="matapelajaran" value="PJPK" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600">
-                                    <span>PJPK</span>
-                                </label>
-                                <label class="flex items-center space-x-2 p-1.5 hover:bg-white rounded cursor-pointer">
-                                    <input type="checkbox" name="matapelajaran" value="Pendidikan Seni Visual" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600">
-                                    <span>Pendidikan Seni Visual</span>
-                                </label>
-                                <label class="flex items-center space-x-2 p-1.5 hover:bg-white rounded cursor-pointer">
-                                    <input type="checkbox" name="matapelajaran" value="Muzik" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600">
-                                    <span>Muzik</span>
-                                </label>
-                                <label class="flex items-center space-x-2 p-1.5 hover:bg-white rounded cursor-pointer">
-                                    <input type="checkbox" name="matapelajaran" value="Sejarah" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600">
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Sejarah" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
                                     <span>Sejarah</span>
                                 </label>
-                                <label class="flex items-center space-x-2 p-1.5 hover:bg-white rounded cursor-pointer border-t pt-2 col-span-2">
-                                    <input type="checkbox" name="matapelajaran" value="Reka Bentuk dan Teknologi (RBT)" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600">
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Geografi" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
+                                    <span>Geografi</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Pendidikan Islam" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
+                                    <span>Pendidikan Islam</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Pendidikan Moral" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
+                                    <span>Pendidikan Moral</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Pendidikan Seni Visual" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
+                                    <span>Pendidikan Seni Visual</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Kesusasteraan Melayu Komunikatif" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
+                                    <span>Kesusasteraan Melayu Komunikatif</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="PJPK" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
+                                    <span>Pendidikan Jasmani dan Kesihatan (PJPK)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Katering dan Penyajian" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
+                                    <span>Katering dan Penyajian</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Asas Sains Komputer" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
+                                    <span>Asas Sains Komputer</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Reka Bentuk dan Teknologi (RBT)" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
                                     <span>Reka Bentuk dan Teknologi (RBT)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Perniagaan" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
+                                    <span>Perniagaan</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Bahasa Arab" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
+                                    <span>Bahasa Arab</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-2 hover:bg-white rounded-lg cursor-pointer transition-colors">
+                                    <input type="checkbox" name="matapelajaran" value="Muzik" onchange="validateCheckboxes('matapelajaran', 0, 3)" class="rounded text-emerald-600 flex-shrink-0">
+                                    <span>Muzik</span>
                                 </label>
                             </div>
                         </div>
@@ -844,7 +868,7 @@
                         <div class="border-b-2 border-emerald-900 pb-2 mb-2 flex items-center justify-between">
                             <div class="flex items-center space-x-3">
                                 <div class="w-12 h-12 flex-shrink-0 flex items-center justify-center border border-slate-300 rounded-full p-1 bg-emerald-50">
-                                    <img src="assets/logo-sekolah.png" alt="Logo SEKOLAH MENENGAH KEBANGSAAN SUNDAR" style="width:100%;height:100%;object-fit:contain">
+                                    <img src="assets/logo-sekolah.png" onerror="this.onerror=null;this.src='assets/logo-placeholder.svg'" alt="Logo SEKOLAH MENENGAH KEBANGSAAN SUNDAR" style="width:100%;height:100%;object-fit:contain">
                                 </div>
                                 <div>
                                     <h2 class="font-extrabold text-slate-900 text-xs tracking-wider uppercase">SEKOLAH MENENGAH KEBANGSAAN SUNDAR</h2>
